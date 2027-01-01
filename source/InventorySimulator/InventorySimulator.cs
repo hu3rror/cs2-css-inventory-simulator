@@ -7,6 +7,8 @@ using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
 using CounterStrikeSharp.API.Modules.Memory;
 
+[assembly: System.Reflection.AssemblyMetadata("PanelStartupSafety", "defer-getplayers-until-hotreload")]
+
 namespace InventorySimulator;
 
 public partial class InventorySimulator : BasePlugin
@@ -14,7 +16,7 @@ public partial class InventorySimulator : BasePlugin
     public override string ModuleAuthor => "Ian Lucas";
     public override string ModuleDescription => "Inventory Simulator (inventory.cstrike.app)";
     public override string ModuleName => "InventorySimulator";
-    public override string ModuleVersion => "1.0.0";
+    public override string ModuleVersion => "3.8.4";
 
     public override void Load(bool hotReload)
     {
@@ -45,7 +47,10 @@ public partial class InventorySimulator : BasePlugin
         ConVars.IsPublicApiStatTrakIncrement.ValueChanged += OnApiSuspensionConVarChanged;
         ConVars.IsPublicApiSprayConsume.ValueChanged += OnApiSuspensionConVarChanged;
         _lastUrl = ConVars.Url.Value;
-        OnFileChanged(null, ConVars.File.Value);
+        if (hotReload)
+            OnFileChanged(null, ConVars.File.Value);
+        else
+            Inventories.Load(ConVars.File.Value);
         OnIsRequireInventoryChanged(null, ConVars.IsRequireInventory.Value);
         OnIsSprayOnUseChanged(null, ConVars.IsSprayOnUse.Value);
         OnIsPetImmortalChanged(null, ConVars.IsPetImmortal.Value);
