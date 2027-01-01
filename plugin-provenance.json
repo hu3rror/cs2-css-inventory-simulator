@@ -1,0 +1,28 @@
+{
+  "version": "3.8.4",
+  "upstream_tag": "3.8.4",
+  "upstream_commit": "0fa7549f2bb84c9bc07d0762eb2e23c2f8425df6",
+  "fork_commit": "147b1cab1c68409f208bbc9b8b0f801046262300",
+  "patch_commit": "e0b8d56a5b0aa1d086abbc463711f63142064188",
+  "archive_name": "InventorySimulator-v3.8.4.zip",
+  "archive_size": 78012,
+  "archive_sha256": "934fc6714d6d8b3ac34a81760e825025904eeafb4ee18359bbaa5b04047e42c4",
+  "license_sha256": "6a86b76d8990a9ea81a839d4426971831e34a4413ce9aa50ad052b1c21e638c8",
+  "source_url": "https://github.com/ianlucas/cs2-css-inventory-simulator",
+  "build_commands": [
+    "mise x dotnet@10.0.403 -- dotnet restore InventorySimulator.csproj",
+    "mise x dotnet@10.0.403 -- dotnet build InventorySimulator.csproj -c Release --no-restore",
+    "mkdir -p package-stage/addons/counterstrikesharp",
+    "cp -r bin/Release/plugins bin/Release/gamedata package-stage/addons/counterstrikesharp/",
+    "cd package-stage && python3 -m zipfile -c ../InventorySimulator-v3.8.4.zip addons"
+  ],
+  "dotnet_version": "10.0.403",
+  "archive_path": "dist/InventorySimulator-v3.8.4.zip",
+  "fork_repository": "https://github.com/hu3rror/cs2-css-inventory-simulator",
+  "branch": "panel-local",
+  "fork_source_url": "https://github.com/hu3rror/cs2-css-inventory-simulator/tree/e0b8d56a5b0aa1d086abbc463711f63142064188",
+  "baseline": "upstream tag 3.8.4 + minimal panel patch",
+  "build_configuration": "Release",
+  "counterstrikesharp_api_version": "1.0.380",
+  "nuget_lock_file": false
+}
